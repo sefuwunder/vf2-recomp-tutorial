@@ -1,0 +1,233 @@
+# Akira Yuki — tutorial lessons for the in-game tutorial mode.
+#
+# DRAFT CONTENT, NOT YET PLAYTESTED IN VF2-RECOMP. The 12 lessons below were
+# drafted from Joji Suzuki's Akira FAQ v1.01, DTrueman's Advanced Akira Combo
+# FAQ, and GLC's Gamest Combo FAQ v1.03 (see research/akira-lessons.md in the
+# vf2-p2-tutorial project). The move data on each lesson - move, level,
+# damage, timing, recovery, window - now comes from the GameFAQs guide
+# "Virtua Fighter 2 - Move List and Guide" by CNgee (Chia Jin Ngee), Version
+# 3.00, updated 04/27/1995, describing arcade VF2 2.0-era play; where the
+# draft and the guide disagreed, the guide wins (see docs/moveset-integration.md).
+# vf2-recomp is the arcade Version 2.1 program. Each input and combo needs a
+# live pass in the recomp before its lesson ships (a tutorial that teaches a
+# wrong combo is worse than none).
+#
+# Frame data: the guide's frame COUNTS transfer directly - one arcade frame is
+# 1/60s, the recomp runs at 57.52 Hz, but lesson data stays in frames and no
+# conversion is applied. Timing is the frames between the motion's inputs,
+# recovery the frames after it; a bracketed number is the whole-motion window.
+# Where the guide gives no frame data, none is listed - it is never invented.
+#
+# Format: one `key value` per line, `#` comments, blank lines ignored; a line
+# starting with whitespace continues the previous key's value.
+#   lesson N | phase 1|2 | fighter NAME | dummy NAME | title ... | briefing ...
+#   objective ... | p2 standing|block|walk-in|metronome|low-attack|thrower
+#   sequence STEP... | repeat N | success ... | fail ... | next N
+#   move ... | level H|M|L|G|n | damage N or N-N | timing N | recovery N |
+#   window N | data-only <reason>
+# A sequence step is buttons pressed together, joined by '+': P/K/G and/or
+# f/b/d/u (P1 on the left, facing right: f = forward). Lessons 1-3 are Phase 1
+# (wired into the Tutorial menu); 4-12 are Phase 2 data, parsed but not listed
+# as playable yet. Lessons marked `data-only` are data only: the parser cannot
+# yet express or judge that input (see the reason on the line).
+
+lesson 1
+phase 1
+fighter akira
+dummy akira
+title The jab
+briefing The jab is Akira's fastest move. Press P three times and land them on the dummy.
+objective Land 3 jabs
+p2 standing
+sequence P
+repeat 3
+success Three jabs landed. The jab is your spacing tool: fast, safe, and it stops the other player from walking in.
+next 2
+move Punch
+level H
+damage 10
+
+lesson 2
+phase 1
+fighter akira
+dummy akira
+title Low jab
+briefing A low jab crouches instantly - faster than crouching by holding down. Press down and punch together, three times.
+objective Land 3 low jabs
+p2 standing
+sequence d+P
+repeat 3
+success Three low jabs landed. A low punch beats a throw attempt: you are crouched before their hands reach you.
+next 3
+move Squatting punch
+level L
+damage 10
+
+lesson 3
+phase 1
+fighter akira
+dummy akira
+title Punch-kick
+briefing The first canned string: punch, then kick. Two hits, one input rhythm. Complete it twice.
+objective Complete P, K twice
+p2 standing
+sequence P K
+repeat 2
+success Punch-kick twice. Strings are the start of combos: the second hit only comes out if the first one connects.
+next 4
+move Punch-kick combo
+level HH
+damage 10+30
+timing 20
+recovery 22
+
+lesson 4
+phase 2
+fighter akira
+dummy akira
+title Double punch
+briefing Punch, punch: the second hit is a mid, so it catches a player who blocks high after the first jab. Recovery changes your feet position.
+objective Complete P, P twice
+p2 standing
+sequence P P
+repeat 2
+success Double punch twice. Watch the second hit: it is a mid, and it is the one that earns its keep.
+next 5
+move Punch and body blow
+level HM
+damage 10+12
+timing 20
+recovery 18
+
+lesson 5
+phase 2
+fighter akira
+dummy akira
+title Elbow
+briefing The elbow is a mid: standing guard does not stop it the way it stops a jab. The dummy is blocking - land the elbow on it twice.
+objective Land the elbow twice on a guarding dummy
+p2 block
+sequence f+P
+repeat 2
+success The elbow went through the guard twice. Mid beats high guard; that is the whole lesson.
+next 6
+move Elbow strike
+level M
+damage 19
+recovery 25
+
+lesson 6
+phase 2
+fighter akira
+dummy akira
+title Dashing elbow
+briefing Tap forward, then forward and punch together: the dash carries you in and the elbow lands hard. The dummy is walking toward you - meet it.
+objective Dash in and land the elbow
+p2 walk-in
+sequence f f+P
+repeat 1
+success Dashing elbow landed. On hit the opponent staggers or falls - that stagger is where combos start.
+next 7
+move Dashing elbow strike
+level M
+damage 20-40
+timing 16
+recovery 23
+
+lesson 7
+phase 2
+fighter akira
+dummy akira
+title The knee
+briefing The knee is kick plus guard, with guard released in one frame - the hardest input in this set. This build only judges the press, so the one-frame release is on your honour until the RAM recon lands. Recovery changes your feet position.
+objective Land the knee once
+p2 standing
+sequence K+G
+repeat 1
+success The knee landed. Thirty damage, mid, and it launches the juggles that come later.
+next 8
+move Knee
+level M
+damage 30
+timing 1
+recovery 29
+
+lesson 8
+phase 2
+fighter akira
+dummy akira
+title Yoho, the launcher
+briefing Down-forward, down-forward and punch: the uppercut that launches the opponent. The whole motion must be done within 28 frames. Fifty damage and the start of every juggle.
+objective Launch the opponent once
+p2 standing
+sequence d+f d+f+P
+repeat 1
+success Yoho landed - the opponent is in the air. Everything after this lesson is what you do with that airtime.
+next 9
+move Power uppercut
+level M
+damage 50
+recovery 24
+window 28
+
+lesson 9
+phase 2
+fighter akira
+dummy akira
+title Single palm
+briefing Crouch, then palm forward through the dummy's low kick. The dummy kicks low on the beat - crouch under it and answer with the palm.
+objective Palm through the low kick
+p2 low-attack
+sequence d f+P
+repeat 1
+success Single palm through the low kick. Crouch-dash into a big punish: that is Akira's whole game in one move.
+next 10
+move Dashing palm strike
+level n
+damage 20-65
+recovery 26
+
+lesson 10
+phase 2
+fighter akira
+dummy akira
+title The throw
+briefing Throws beat guard. The dummy is holding guard - walk up and throw it twice.
+objective Throw the guarding dummy twice
+p2 block
+sequence P+G
+repeat 2
+success Two throws. Guard beats strikes, strikes beat throws, throws beat guard - the loop the whole game turns on.
+next 11
+move Trip and 2 punches
+level H
+damage 20+10+10
+recovery 113
+
+lesson 11
+phase 2
+fighter akira
+dummy akira
+title First combo: elbow stagger into punch-kick
+briefing Dashing elbow staggers, then punch-kick while the dummy is still reeling. Recorded against Akira - pick Akira for P2, or the weight is wrong.
+objective Complete the combo once
+p2 standing
+sequence f f+P P K
+repeat 1
+success Elbow stagger into punch-kick. That is a combo: hit-confirm off a stagger, not two moves done in a row.
+next 12
+move Elbow stagger into punch-kick
+
+lesson 12
+phase 2
+fighter akira
+dummy akira
+title Juggle: knee into body check
+briefing Knee on a major counter floats the dummy - then the body check while it is still in the air. Recorded against Akira; pick Akira for P2. The knee's one-frame release is on your honour, as in lesson 7.
+objective Complete the juggle once
+p2 standing
+sequence K+G b f f+P+K
+repeat 1
+success Knee into body check. Launcher, float, big ender: the juggle structure, and everything after it is variations on this.
+next 12
+move Knee into body check

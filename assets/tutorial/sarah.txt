@@ -1,0 +1,233 @@
+# Sarah Bryant — tutorial lessons for the in-game tutorial mode.
+#
+# DRAFT CONTENT, NOT YET PLAYTESTED IN VF2-RECOMP. Every move and combo below
+# comes from the GameFAQs guide "Virtua Fighter 2 - Move List and Guide" by
+# CNgee (Chia Jin Ngee), Version 3.00, updated 04/27/1995, describing arcade
+# VF2 2.0-era play; vf2-recomp is the arcade Version 2.1 program. Each input
+# and combo needs a live pass in the recomp before its lesson ships (a
+# tutorial that teaches a wrong combo is worse than none).
+#
+# Frame data: the guide's frame COUNTS transfer directly - one arcade frame is
+# 1/60s, the recomp runs at 57.52 Hz, but lesson data stays in frames and no
+# conversion is applied. Timing is the frames between the motion's inputs,
+# recovery the frames after it; a bracketed number is the whole-motion window.
+# Where the guide gives no frame data, none is listed - it is never invented.
+#
+# Format: one `key value` per line, `#` comments, blank lines ignored; a line
+# starting with whitespace continues the previous key's value.
+#   lesson N | phase 1|2 | fighter NAME | dummy NAME | title ... | briefing ...
+#   objective ... | p2 standing|block|walk-in|metronome|low-attack|thrower
+#   sequence STEP... | repeat N | success ... | fail ... | next N
+#   move ... | level H|M|L|G|n | damage N or N-N | timing N | recovery N |
+#   window N | data-only <reason>
+# A sequence step is buttons pressed together, joined by '+': P/K/G and/or
+# f/b/d/u (P1 on the left, facing right: f = forward). Lessons 1-3 are Phase 1
+# (wired into the Tutorial menu); 4+ are Phase 2 data, parsed but not listed
+# as playable yet. Lessons marked `data-only` are data only: the parser cannot
+# yet express or judge that input (see the reason on the line).
+
+lesson 1
+phase 1
+fighter sarah
+dummy sarah
+title The jab
+briefing The jab is Sarah's fastest move. Press P three times and land them on the dummy.
+objective Land 3 jabs
+p2 standing
+sequence P
+repeat 3
+success Three jabs landed. The jab is your spacing tool: fast, safe, and it stops the other player from walking in.
+next 2
+move Punch
+level H
+damage 10
+
+lesson 2
+phase 1
+fighter sarah
+dummy sarah
+title Low jab
+briefing A low jab crouches instantly - faster than crouching by holding down. Press down and punch together, three times.
+objective Land 3 low jabs
+p2 standing
+sequence d+P
+repeat 3
+success Three low jabs landed. A low punch beats a throw attempt: you are crouched before their hands reach you.
+next 3
+move Squatting punch
+level L
+damage 10
+
+lesson 3
+phase 1
+fighter sarah
+dummy sarah
+title Punch-kick
+briefing The first canned string: punch, then kick. Two hits, one input rhythm. Complete it twice.
+objective Complete P, K twice
+p2 standing
+sequence P K
+repeat 2
+success Punch-kick twice. The punch does 10 and the kick 30. Strings are the start of combos: the second hit only comes out if the first one connects.
+next 4
+move Punch-kick combo
+level HH
+damage 10+30
+timing 19
+recovery 23
+
+lesson 4
+phase 2
+fighter sarah
+dummy sarah
+title Double punch
+briefing Punch, punch: two quick high hits. Complete it twice.
+objective Complete P, P twice
+p2 standing
+sequence P P
+repeat 2
+success Double punch twice. Ten and ten: fast, but each hit on its own is light.
+next 5
+move Double punch
+level HH
+damage 10+10
+timing 19
+recovery 11
+
+lesson 5
+phase 2
+fighter sarah
+dummy sarah
+title Elbow
+briefing The elbow is a mid: standing guard does not stop it the way it stops a jab. The dummy is blocking - land the elbow on it twice.
+objective Land the elbow twice on a guarding dummy
+p2 block
+sequence f+P
+repeat 2
+success The elbow went through the guard twice. Mid beats high guard; that is the whole lesson.
+next 6
+move Elbow strike
+level M
+damage 15
+recovery 19
+
+lesson 6
+phase 2
+fighter sarah
+dummy sarah
+title Elbow-knee
+briefing Elbow, then knee: fifteen, then twenty-five, and the knee changes your feet position on recovery. Complete it once.
+objective Complete f+P, K once
+p2 standing
+sequence f+P K
+repeat 1
+success Elbow-knee complete. The elbow opens the guard and the knee is the mid that follows it.
+next 7
+move Elbow-knee combo
+level MM
+damage 15+25
+timing 31
+recovery 28
+
+lesson 7
+phase 2
+fighter sarah
+dummy sarah
+title Knee
+briefing Forward and kick together for the knee: a mid that hits for 30 and changes your feet position on recovery. The dummy is blocking - land it twice.
+objective Land the knee twice on a guarding dummy
+p2 block
+sequence f+K
+repeat 2
+success Knee through the guard twice. Mid beats high guard, and the feet change means your stance is different after it.
+next 8
+move Knee
+level M
+damage 30
+recovery 29
+
+lesson 8
+phase 2
+fighter sarah
+dummy sarah
+title Rising knee
+briefing Crouch first, then forward and kick: the rising knee hits for 40 and changes your feet position on recovery. Land it once.
+objective Land the rising knee once
+p2 standing
+sequence d f+K
+repeat 1
+success Rising knee landed. From a crouch into a big knee: the feet change means your stance is different after it.
+next 9
+move Rising knee
+level n
+damage 40
+recovery 40
+
+lesson 9
+phase 2
+fighter sarah
+dummy sarah
+title Kick and punch
+briefing Kick, then punch: thirty, then eight. The kick is the heavy hit and the punch is the tag-on. Complete it twice.
+objective Complete K, P twice
+p2 standing
+sequence K P
+repeat 2
+success Kick and punch twice. Lead with the heavy kick - the punch only lands because the kick did.
+next 10
+move Kick and punch
+level HH
+damage 30+08
+timing 19
+recovery 12
+
+lesson 10
+phase 2
+fighter sarah
+dummy sarah
+title The throw
+briefing Throws beat guard. The dummy is holding guard - walk up and throw it twice.
+objective Throw the guarding dummy twice
+p2 block
+sequence P+G
+repeat 2
+success Two throws. Guard beats strikes, strikes beat throws, throws beat guard - the loop the whole game turns on.
+next 11
+move Belly suplex
+level H
+damage 50
+recovery 112
+
+lesson 11
+phase 2
+fighter sarah
+dummy sarah
+title Combo: three punches into rising knee
+briefing Three punches, then the rising knee: ten, ten, ten, then forty, and the knee changes your feet position. Complete it once.
+objective Complete P, P, P, K once
+p2 standing
+sequence P P P K
+repeat 1
+success Three punches into rising knee complete. The string ends with the biggest single hit in Sarah's set.
+next 12
+move 3 punches and rising knee
+timing 19
+recovery 40
+
+lesson 12
+phase 2
+fighter sarah
+dummy sarah
+title Ground kick
+briefing Down-forward and kick hits a fallen opponent on the ground for 15. The dummy has to be down first, so this lesson is data only until a downed dummy exists.
+objective Kick a fallen opponent once
+p2 standing
+sequence d+f+K
+repeat 1
+success Ground kick recorded. Hit them while they are down: free damage, but only while they stay down.
+next 12
+move Kick fallen opponent
+level G
+damage 15
+recovery 48
+data-only needs a downed dummy: no P2 downed behaviour, so the hit cannot be judged

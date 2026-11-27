@@ -1,0 +1,215 @@
+# Shun Di — tutorial lessons for the in-game tutorial mode.
+#
+# DRAFT CONTENT, NOT YET PLAYTESTED IN VF2-RECOMP. Every move and combo below
+# comes from the GameFAQs guide "Virtua Fighter 2 - Move List and Guide" by
+# CNgee (Chia Jin Ngee), Version 3.00, updated 04/27/1995, describing arcade
+# VF2 2.0-era play; vf2-recomp is the arcade Version 2.1 program. Each input
+# and combo needs a live pass in the recomp before its lesson ships (a
+# tutorial that teaches a wrong combo is worse than none).
+#
+# Frame data: the guide's frame COUNTS transfer directly - one arcade frame is
+# 1/60s, the recomp runs at 57.52 Hz, but lesson data stays in frames and no
+# conversion is applied. Timing is the frames between the motion's inputs,
+# recovery the frames after it; a bracketed number is the whole-motion window.
+# Where the guide gives no frame data, none is listed - it is never invented.
+#
+# Format: one `key value` per line, `#` comments, blank lines ignored; a line
+# starting with whitespace continues the previous key's value.
+#   lesson N | phase 1|2 | fighter NAME | dummy NAME | title ... | briefing ...
+#   objective ... | p2 standing|block|walk-in|metronome|low-attack|thrower
+#   sequence STEP... | repeat N | success ... | fail ... | next N
+#   move ... | level H|M|L|G|n | damage N or N-N | timing N | recovery N |
+#   window N | data-only <reason>
+# A sequence step is buttons pressed together, joined by '+': P/K/G and/or
+# f/b/d/u (P1 on the left, facing right: f = forward). Lessons 1-3 are Phase 1
+# (wired into the Tutorial menu); 4+ are Phase 2 data, parsed but not listed
+# as playable yet. Lessons marked `data-only` are data only: the parser cannot
+# yet express or judge that input (see the reason on the line).
+
+lesson 1
+phase 1
+fighter shun
+dummy shun
+title The jab
+briefing The jab is Shun's fastest move. Press P three times and land them on the dummy.
+objective Land 3 jabs
+p2 standing
+sequence P
+repeat 3
+success Three jabs landed. The jab is your spacing tool: fast, safe, and it stops the other player from walking in.
+next 2
+move Punch
+level H
+damage 10
+
+lesson 2
+phase 1
+fighter shun
+dummy shun
+title Low jab
+briefing A low jab crouches instantly - faster than crouching by holding down. Press down and punch together, three times. Shun's low jab is light at 8.
+objective Land 3 low jabs
+p2 standing
+sequence d+P
+repeat 3
+success Three low jabs landed. A low punch beats a throw attempt: you are crouched before their hands reach you.
+next 3
+move Squatting punch
+level L
+damage 8
+
+lesson 3
+phase 1
+fighter shun
+dummy shun
+title Punch-kick
+briefing The first canned string: punch, then kick. Two hits, one input rhythm. Complete it twice.
+objective Complete P, K twice
+p2 standing
+sequence P K
+repeat 2
+success Punch-kick twice. The punch does 10 and the kick 30. Strings are the start of combos: the second hit only comes out if the first one connects.
+next 4
+move Punch-kick combo
+level HH
+damage 10+30
+timing 23
+recovery 41
+
+lesson 4
+phase 2
+fighter shun
+dummy shun
+title Punch and elbow
+briefing Punch, then elbow: ten, then twelve. Complete it twice.
+objective Complete P, P twice
+p2 standing
+sequence P P
+repeat 2
+success Punch and elbow twice. The second hit is an elbow, so it is the one that earns its keep.
+next 5
+move Punch and elbow
+level HH
+damage 10+12
+timing 23
+recovery 41
+
+lesson 5
+phase 2
+fighter shun
+dummy shun
+title Uppercut
+briefing Down-forward and punch for the uppercut: a mid that hits for 14. Land it twice.
+objective Land the uppercut twice
+p2 standing
+sequence d+f+P
+repeat 2
+success Uppercut twice. A short mid with a fast recovery - a good punish when the dummy whiffs.
+next 6
+move Uppercut
+level M
+damage 14
+recovery 28
+
+lesson 6
+phase 2
+fighter shun
+dummy shun
+title Two hand push
+briefing Punch and kick together for the two hand push: a mid that hits for 30 - and Shun drinks if it lands. Land it once.
+objective Land the two hand push once
+p2 standing
+sequence P+K
+repeat 1
+success Two hand push landed, and Shun drinks. The drink powers his later moves, so a landed push is worth more than 30.
+next 7
+move Two hand push
+level M
+damage 30
+recovery 30
+
+lesson 7
+phase 2
+fighter shun
+dummy shun
+title Cartwheel kick
+briefing Forward, forward and kick for the cartwheel kick: a mid that hits for 35. Land it once.
+objective Land the cartwheel kick once
+p2 standing
+sequence f f+K
+repeat 1
+success Cartwheel kick landed. A dashing mid with real damage - the dash is the setup and the kick is the payoff.
+next 8
+move Cartwheel kick
+level M
+damage 35
+timing 16
+recovery 32
+
+lesson 8
+phase 2
+fighter shun
+dummy shun
+title Scorpion kick
+briefing Down, kick and guard together for the scorpion kick: a mid that hits for 35. Land it twice.
+objective Land the scorpion kick twice
+p2 standing
+sequence d+K+G
+repeat 2
+success Scorpion kick twice. A crouching mid with real damage - it catches a dummy that stays low.
+next 9
+move Scorpion kick
+level M
+damage 35
+recovery 34
+
+lesson 9
+phase 2
+fighter shun
+dummy shun
+title The throw
+briefing Throws beat guard. The dummy is holding guard - walk up and throw it twice. Shun drinks after this one.
+objective Throw the guarding dummy twice
+p2 block
+sequence P+G
+repeat 2
+success Two throws, and Shun drinks after. Guard beats strikes, strikes beat throws, throws beat guard - the loop the whole game turns on.
+next 10
+move Dances with punches
+level H
+damage 10+10+10+20
+recovery 178
+
+lesson 10
+phase 2
+fighter shun
+dummy shun
+title Combo: punch, elbow, uppercut
+briefing Punch, elbow, then uppercut: ten, twelve, then fourteen. Complete it once.
+objective Complete P, P, P once
+p2 standing
+sequence P P P
+repeat 1
+success Punch, elbow, uppercut complete. Three hits, one rhythm - the string only flows if each hit connects.
+next 11
+move Punch, elbow and uppercut
+timing 23
+recovery 28
+
+lesson 11
+phase 2
+fighter shun
+dummy shun
+title Short range sweep
+briefing Down, punch and kick together for the short range sweep: a low that hits for 10, but it only works once Shun has drunk. This lesson is data only: the parser has no drink count.
+objective Land the short range sweep once
+p2 standing
+sequence d+P+K
+repeat 1
+success Short range sweep recorded. One drink unlocks it, two unlocks the double, three the triple - the drink is the move.
+next 11
+move Single short range sweep
+level L
+damage 10
+recovery 29
+data-only needs Shun to have drunk once: parser has no drink state, so the move cannot be judged

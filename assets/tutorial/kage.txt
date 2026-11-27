@@ -1,0 +1,233 @@
+# Kage-Maru — tutorial lessons for the in-game tutorial mode.
+#
+# DRAFT CONTENT, NOT YET PLAYTESTED IN VF2-RECOMP. Every move and combo below
+# comes from the GameFAQs guide "Virtua Fighter 2 - Move List and Guide" by
+# CNgee (Chia Jin Ngee), Version 3.00, updated 04/27/1995, describing arcade
+# VF2 2.0-era play; vf2-recomp is the arcade Version 2.1 program. Each input
+# and combo needs a live pass in the recomp before its lesson ships (a
+# tutorial that teaches a wrong combo is worse than none).
+#
+# Frame data: the guide's frame COUNTS transfer directly - one arcade frame is
+# 1/60s, the recomp runs at 57.52 Hz, but lesson data stays in frames and no
+# conversion is applied. Timing is the frames between the motion's inputs,
+# recovery the frames after it; a bracketed number is the whole-motion window.
+# Where the guide gives no frame data, none is listed - it is never invented.
+#
+# Format: one `key value` per line, `#` comments, blank lines ignored; a line
+# starting with whitespace continues the previous key's value.
+#   lesson N | phase 1|2 | fighter NAME | dummy NAME | title ... | briefing ...
+#   objective ... | p2 standing|block|walk-in|metronome|low-attack|thrower
+#   sequence STEP... | repeat N | success ... | fail ... | next N
+#   move ... | level H|M|L|G|n | damage N or N-N | timing N | recovery N |
+#   window N | data-only <reason>
+# A sequence step is buttons pressed together, joined by '+': P/K/G and/or
+# f/b/d/u (P1 on the left, facing right: f = forward). Lessons 1-3 are Phase 1
+# (wired into the Tutorial menu); 4+ are Phase 2 data, parsed but not listed
+# as playable yet. Lessons marked `data-only` are data only: the parser cannot
+# yet express or judge that input (see the reason on the line).
+
+lesson 1
+phase 1
+fighter kage
+dummy kage
+title The jab
+briefing The jab is Kage's fastest move. Press P three times and land them on the dummy.
+objective Land 3 jabs
+p2 standing
+sequence P
+repeat 3
+success Three jabs landed. The jab is your spacing tool: fast, safe, and it stops the other player from walking in.
+next 2
+move Punch
+level H
+damage 10
+
+lesson 2
+phase 1
+fighter kage
+dummy kage
+title Low jab
+briefing A low jab crouches instantly - faster than crouching by holding down. Press down and punch together, three times.
+objective Land 3 low jabs
+p2 standing
+sequence d+P
+repeat 3
+success Three low jabs landed. A low punch beats a throw attempt: you are crouched before their hands reach you.
+next 3
+move Squatting punch
+level L
+damage 10
+
+lesson 3
+phase 1
+fighter kage
+dummy kage
+title Punch-kick
+briefing The first canned string: punch, then kick. Two hits, one input rhythm. Complete it twice.
+objective Complete P, K twice
+p2 standing
+sequence P K
+repeat 2
+success Punch-kick twice. The punch does 10 and the kick 30. Strings are the start of combos: the second hit only comes out if the first one connects.
+next 4
+move Punch-kick combo
+level HH
+damage 10+30
+timing 19
+recovery 22
+
+lesson 4
+phase 2
+fighter kage
+dummy kage
+title Double punch
+briefing Punch, punch: two quick high hits. Complete it twice.
+objective Complete P, P twice
+p2 standing
+sequence P P
+repeat 2
+success Double punch twice. Ten and ten: fast, but each hit on its own is light.
+next 5
+move Double punch
+level HH
+damage 10+10
+timing 19
+recovery 13
+
+lesson 5
+phase 2
+fighter kage
+dummy kage
+title Elbow
+briefing The elbow is a mid: standing guard does not stop it the way it stops a jab. The dummy is blocking - land the elbow on it twice.
+objective Land the elbow twice on a guarding dummy
+p2 block
+sequence f+P
+repeat 2
+success The elbow went through the guard twice. Mid beats high guard; that is the whole lesson.
+next 6
+move Elbow strike
+level M
+damage 19
+recovery 21
+
+lesson 6
+phase 2
+fighter kage
+dummy kage
+title Heel kick
+briefing Down, kick and guard together for the heel kick: a mid that hits for 35. Land it twice.
+objective Land the heel kick twice
+p2 standing
+sequence d+K+G
+repeat 2
+success Heel kick twice. A crouching mid with real damage - it catches a dummy that stays low.
+next 7
+move Heel kick
+level M
+damage 35
+recovery 28
+
+lesson 7
+phase 2
+fighter kage
+dummy kage
+title Rising knee
+briefing Crouch first, then forward and kick: the rising knee hits for 38 and changes your feet position on recovery. Land it once.
+objective Land the rising knee once
+p2 standing
+sequence d f+K
+repeat 1
+success Rising knee landed. From a crouch into a big knee: the feet change means your stance is different after it.
+next 8
+move Rising knee
+level n
+damage 38
+recovery 36
+
+lesson 8
+phase 2
+fighter kage
+dummy kage
+title Roll forward and sweep
+briefing Back, roll the stick in a half-circle through down to forward, then kick: Kage rolls forward and sweeps low for 20 to 35. The whole roll must be done within 12 frames.
+objective Roll forward and sweep once
+p2 standing
+sequence b b+d d d+f f+K
+repeat 1
+success Roll and sweep landed. The roll closes distance under the dummy's guard, and the sweep is low when you arrive.
+next 9
+move Roll forwards and sweep
+level OL
+damage 20-35
+recovery 40
+window 12
+
+lesson 9
+phase 2
+fighter kage
+dummy kage
+title Slashing shuto
+briefing Back, then forward with punch and kick together: the slashing shuto, a mid chop for 16 that changes your feet position on recovery. The whole motion must be done within 20 frames.
+objective Land the slashing shuto once
+p2 standing
+sequence b f+P+K
+repeat 1
+success Slashing shuto landed. Light on damage, but the feet change sets up the stance you want next.
+next 10
+move Slashing shuto
+level M
+damage 16
+recovery 25
+window 20
+
+lesson 10
+phase 2
+fighter kage
+dummy kage
+title The throw
+briefing Throws beat guard. The dummy is holding guard - walk up and throw it twice.
+objective Throw the guarding dummy twice
+p2 block
+sequence P+G
+repeat 2
+success Two throws. Guard beats strikes, strikes beat throws, throws beat guard - the loop the whole game turns on.
+next 11
+move Hip throw AKA shoulder throw
+level H
+damage 50
+recovery 78
+
+lesson 11
+phase 2
+fighter kage
+dummy kage
+title Combo: three punches into spinning mid-kick
+briefing Three punches, then the spinning mid-kick: ten, ten, twelve, then thirty. Complete it once.
+objective Complete P, P, P, K once
+p2 standing
+sequence P P P K
+repeat 1
+success Three punches into spinning mid-kick. The string ends mid, so it catches a dummy that blocks high after the punches.
+next 12
+move 3 punches and spinning mid-kick
+timing 19
+recovery 32
+
+lesson 12
+phase 2
+fighter kage
+dummy kage
+title Reversal: grab incoming fist
+briefing Down and punch catches an incoming single fist or palm attack and throws the attacker for 50. This lesson is data only: a reversal needs the dummy to attack, and no P2 behaviour attacks yet.
+objective Reverse a fist or palm attack once
+p2 standing
+sequence d+P
+repeat 1
+success Reversal recorded. Reversals punish a predictable attack - but only if the attack comes.
+next 12
+move Grab incoming single fist/palm attacks
+level H
+damage 50
+recovery 75
+data-only reversal needs an incoming fist/palm attack: no P2 attack behaviour, so the hit cannot be judged
